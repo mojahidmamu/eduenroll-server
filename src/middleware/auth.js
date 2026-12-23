@@ -1,6 +1,6 @@
 const { getAuth } = require("../config/firebase");
 const User = require("../models/User");
-const AppError = require("../utils/AppError"); 
+const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
 
 const protect = asyncHandler(async (req, res, next) => {
@@ -21,10 +21,14 @@ const protect = asyncHandler(async (req, res, next) => {
   try {
     decodedToken = await getAuth().verifyIdToken(idToken);
   } catch (error) {
-    console.error("Firebase verification error:", error.code);
+    console.error("Firebase token verification failed:", {
+      code: error.code,
+      message: error.message,
+    });
 
     throw new AppError("Invalid or expired Firebase token", 401);
   }
+  
 
   let user = await User.findOne({
     firebaseUid: decodedToken.uid,
