@@ -6,8 +6,8 @@ const getCourses = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     success: true,
-    data: result.courses,
-    pagination: result.pagination,
+    message: "Courses fetched successfully",
+    data: result,
   });
 });
 
