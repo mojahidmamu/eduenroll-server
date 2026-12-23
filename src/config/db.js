@@ -1,19 +1,15 @@
 const mongoose = require("mongoose");
+const env = require("./env");
 
 const connectDB = async () => {
   try {
-    if (!process.env.MONGODB_URI) {
-      console.log("⚠️  MONGODB_URI is not set. Skipping DB connection.");
-      return;
-    }
+    const connection = await mongoose.connect(env.mongodbUri);
 
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
-    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
+    console.log("MongoDB connected successfully");
+    console.log(`Database: ${connection.connection.name}`);
   } catch (error) {
-    console.error("❌ MongoDB connection failed:", error.message);
-    // Do not crash the server in development.
-    // In production you may want to exit.
-    // process.exit(1);
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
   }
 };
 
