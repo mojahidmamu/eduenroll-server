@@ -1,4 +1,5 @@
 const express = require("express");
+const router = express.Router();
 
 const authRoutes = require("./auth.routes");
 const courseRoutes = require("./course.routes");
@@ -6,7 +7,6 @@ const enrollmentRoutes = require("./enrollment.routes");
 const paymentRoutes = require("./payment.routes");
 const adminRoutes = require("./admin.routes");
 
-const router = express.Router();
 
 router.use("/auth", authRoutes);
 router.use("/courses", courseRoutes);
